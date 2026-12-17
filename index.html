@@ -62,9 +62,16 @@
       background-size: 48px 48px;
     }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(51, 65, 85, 0.58);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .glass-nav-scrolled {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .glass-card {
       background: rgba(255, 255, 255, 0.88);
@@ -149,6 +156,18 @@
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
 
+    /* Full-Screen Enterprise Video Hero (Infosys / Kyndryl Style) */
+    @keyframes kenBurns {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.08); }
+    }
+    .hero-ken-burns {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    .hero-progress-fill {
+      transition: width 0.2s linear;
+    }
+
     /* Preloader */
     #app-preloader {
       transition: opacity 0.45s ease, visibility 0.45s ease;
@@ -183,76 +202,52 @@
 
   <!-- Public Site Wrapper -->
   <div id="public-shell" class="min-h-screen flex flex-col">
-    <!-- Top Info Bar -->
-    <div class="bg-slate-950 text-white text-xs py-2 border-b border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-4 flex-wrap">
-          <a id="topbar-phone" href="tel:+917561028711" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition">
-            <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-500"></i>
-            <span>+91 7561028711</span>
-          </a>
-          <a id="topbar-email" href="mailto:info@aimsoftsolutions.com" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition">
-            <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-500"></i>
-            <span>info@aimsoftsolutions.com</span>
-          </a>
-        </div>
-        <div class="hidden sm:flex items-center gap-3 text-slate-400">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
-            USA &amp; India Offices &bull; Trusted Since 2009
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sticky Glass Header -->
-    <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+    <!-- Floating Semi-Transparent Glass Header (Kyndryl Style) -->
+    <header id="site-header" class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 transition-all duration-300">
+      <div id="site-header-bar" class="max-w-7xl mx-auto glass-nav rounded-2xl shadow-xl shadow-slate-950/15 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 transition-all duration-300">
         <!-- Exact Original Company Logo -->
-        <button type="button" data-nav="home" class="flex items-center gap-2.5 text-left focus:outline-none group">
-          <img id="header-logo-img" src="https://aimsoftsolutions.com/img/logo.svg" alt="AimSoft Solutions Logo" class="h-10 w-auto max-w-[190px] object-contain transition-transform duration-300 group-hover:scale-[1.02]" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');" />
-          <div id="header-logo-fallback" class="hidden flex items-center gap-2">
-            <span class="w-9 h-9 rounded-lg bg-brand-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-sm">A</span>
-            <div class="leading-tight">
-              <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">AiM<span class="text-brand-600">Soft</span></span>
-              <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-500">Solutions</span>
-            </div>
-          </div>
+        <button type="button" data-nav="home" class="flex items-center gap-2 text-left focus:outline-none group shrink-0">
+          <span class="bg-white/95 rounded-xl px-2.5 py-1 inline-flex items-center shadow-sm">
+            <img id="header-logo-img" src="https://aimsoftsolutions.com/img/logo.svg" alt="AimSoft Solutions Logo" class="h-8 w-auto max-w-[165px] object-contain transition-transform duration-300 group-hover:scale-[1.02]" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');" />
+            <span id="header-logo-fallback" class="hidden font-display font-extrabold text-lg tracking-tight text-slate-900">AiM<span class="text-brand-600">Soft</span></span>
+          </span>
         </button>
 
-        <!-- Desktop Navigation -->
+        <!-- Desktop Navigation (Crisp White Links) -->
         <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-          <button type="button" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">Home</button>
-          <button type="button" data-nav="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">About Us</button>
-          <button type="button" data-nav="products" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">Products</button>
-          <button type="button" data-nav="services" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">Services</button>
-          <button type="button" data-nav="portfolio" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">Portfolio</button>
-          <button type="button" data-nav="careers" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">Careers</button>
-          <button type="button" data-nav="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition">Contact Us</button>
+          <button type="button" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">Home</button>
+          <button type="button" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">About Us</button>
+          <button type="button" data-nav="products" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">Products</button>
+          <button type="button" data-nav="services" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">Services</button>
+          <button type="button" data-nav="portfolio" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">Portfolio</button>
+          <button type="button" data-nav="careers" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">Careers</button>
+          <button type="button" data-nav="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition">Contact Us</button>
         </nav>
 
-        <!-- Header CTA & Mobile Menu Button -->
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-nav="contact" class="hidden sm:inline-flex items-center gap-2 btn-red text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm">
-            <span>Start a Project</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        <!-- Right Action Controls (Pill CTA + Circular Call Button) -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" data-nav="contact" class="hidden sm:inline-flex items-center gap-2 btn-red text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md">
+            <span>Consult an Expert</span>
           </button>
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition">
+          <a id="header-call-btn" href="tel:+917561028711" aria-label="Call AimSoft Solutions" class="hidden md:inline-flex w-10 h-10 rounded-full border border-white/30 bg-white/10 hover:bg-brand-600 hover:border-brand-600 text-white items-center justify-center transition">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-full border border-white/30 bg-white/10 text-white hover:bg-white/20 transition">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 shadow-lg">
+      <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-nav-scrolled rounded-2xl px-4 pt-3 pb-4 shadow-2xl">
         <div class="flex flex-col gap-1">
-          <button type="button" data-nav="home" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Home</button>
-          <button type="button" data-nav="about" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">About Us</button>
-          <button type="button" data-nav="products" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Products &amp; AI Products</button>
-          <button type="button" data-nav="services" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Services &amp; AI Services</button>
-          <button type="button" data-nav="portfolio" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Portfolio</button>
-          <button type="button" data-nav="careers" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Careers</button>
-          <button type="button" data-nav="contact" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600">Enquiry &amp; Contact Us</button>
+          <button type="button" data-nav="home" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">Home</button>
+          <button type="button" data-nav="about" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">About Us</button>
+          <button type="button" data-nav="products" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">Products &amp; AI Products</button>
+          <button type="button" data-nav="services" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">Services &amp; AI Services</button>
+          <button type="button" data-nav="portfolio" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">Portfolio</button>
+          <button type="button" data-nav="careers" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">Careers</button>
+          <button type="button" data-nav="contact" class="nav-link text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 hover:text-white">Enquiry &amp; Contact Us</button>
         </div>
       </div>
     </header>
@@ -382,6 +377,41 @@
           "Enterprise AI & Autonomous Workflows — Built for Scale",
           "Custom Software Development — 34+ Proven Business Applications",
           "Results-Driven Digital Marketing & Google-Safe SEO"
+        ],
+        videos: [
+          {
+            id: "hv-1",
+            label: "01 / AI & Enterprise",
+            badge: "Global Software & AI Engineering Since 2009",
+            headline: "Software & AI Solutions That Transform Your Enterprise",
+            subheadline: "AimSoft Solutions combines 17+ years of global software engineering across the USA and India with next-generation Artificial Intelligence, Cloud, Web, and Mobile platforms.",
+            ctaText: "Explore Products & AI",
+            ctaTarget: "products",
+            videoUrl: "",
+            posterUrl: IMG.hero
+          },
+          {
+            id: "hv-2",
+            label: "02 / Enterprise Platforms",
+            badge: "34+ Proven Business Applications",
+            headline: "Engineering Scalable Digital Platforms Worldwide",
+            subheadline: "From Hospital, Hotel & LMS suites to Target CRM and custom cloud portals—built by 100+ specialists across New York and Technopark Trivandrum.",
+            ctaText: "View Our Portfolio",
+            ctaTarget: "portfolio",
+            videoUrl: "",
+            posterUrl: IMG.about
+          },
+          {
+            id: "hv-3",
+            label: "03 / Autonomous AI",
+            badge: "AimSoft AI Innovation Lab",
+            headline: "Intelligent Copilots, Vision AI & Predictive Automation",
+            subheadline: "Deploy private enterprise LLMs, WhatsApp AI agents, document OCR, and real-time analytics directly into your business workflows.",
+            ctaText: "Discover AI Services",
+            ctaTarget: "services",
+            videoUrl: "",
+            posterUrl: IMG.aiNeural
+          }
         ]
       },
       about: {
@@ -931,12 +961,42 @@
       }
     }
 
-    let appState = loadState();
+    function slugifyProduct(name, id) {
+      const base = String(name || id || 'product')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return (base || 'product') + '.html';
+    }
+
+    function ensureProductSlugs(st) {
+      const used = new Set();
+      (st.products || []).forEach((p, idx) => {
+        if (!p.slug || !p.slug.endsWith('.html')) {
+          let s = slugifyProduct(p.name, p.id);
+          if (used.has(s)) s = s.replace('.html', '-' + (idx + 1) + '.html');
+          p.slug = s;
+        }
+        used.add(p.slug);
+      });
+      if (!st.hero.videos || !Array.isArray(st.hero.videos) || st.hero.videos.length === 0) {
+        st.hero.videos = cloneDeep(DEFAULT_STATE.hero.videos);
+      }
+      return st;
+    }
+
+    let appState = ensureProductSlugs(loadState());
     let currentPage = 'home';
+    let currentProductSlug = null;
     let productFilter = 'all'; // 'all' | 'core' | 'ai'
     let serviceFilter = 'all'; // 'all' | 'core' | 'ai'
     let heroSlideIdx = 0;
+    let heroVideoIdx = 0;
+    let heroVideoPaused = false;
+    let heroVideoMuted = true;
     let heroTimer = null;
+    let heroVideoTimer = null;
+    let heroCanvasAnimId = null;
     let adminAuthed = false;
     let adminTab = 'overview';
 
@@ -1002,6 +1062,124 @@
       reader.readAsDataURL(file);
     }
 
+    // Cloudinary Unsigned Video Upload (supports multiple videos) with instant local Blob preview fallback
+    async function handleVideoUpload(file, onSuccess) {
+      if (!file) return;
+      const cloudName = (appState.settings.cloudinaryCloudName || '').trim();
+      const preset = (appState.settings.cloudinaryUploadPreset || '').trim();
+      if (cloudName && preset) {
+        try {
+          showToast(`Uploading video "${file.name}" to Cloudinary...`, 'info');
+          const fd = new FormData();
+          fd.append('file', file);
+          fd.append('upload_preset', preset);
+          const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/video/upload`, {
+            method: 'POST',
+            body: fd
+          });
+          if (!res.ok) throw new Error('Cloudinary video upload failed');
+          const data = await res.json();
+          if (data.secure_url) {
+            showToast(`Video "${file.name}" uploaded to Cloudinary!`, 'success');
+            onSuccess(data.secure_url, file.name);
+            return;
+          }
+        } catch (err) {
+          showToast(`Cloudinary unreachable for "${file.name}" — using local video stream.`, 'warning');
+        }
+      }
+      const objectUrl = URL.createObjectURL(file);
+      onSuccess(objectUrl, file.name);
+    }
+
+    // Standalone SEO-Ready HTML File Generator for Any Product
+    function buildStandaloneProductHtml(p) {
+      const s = appState.settings;
+      const gallery = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+      const waMsg = `Hello AimSoft Solutions, I would like to enquire about your product: ${p.name}. Please share demo and pricing details.`;
+      const waHref = waLink(waMsg);
+      const specsRows = p.specs ? Object.entries(p.specs).map(([k, v]) => `
+        <div class="flex justify-between gap-4 py-2.5 border-b border-slate-100 text-sm">
+          <span class="font-semibold text-slate-500">${esc(k)}</span>
+          <span class="font-bold text-slate-900 text-right">${esc(v)}</span>
+        </div>`).join('') : '';
+      const featsList = (p.features || []).map(f => `
+        <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm font-medium text-slate-800">
+          <span class="w-2 h-2 rounded-full bg-red-600 mt-1.5 shrink-0"></span>
+          <span>${esc(f)}</span>
+        </li>`).join('');
+      const thumbs = gallery.map((g, i) => `
+        <button type="button" onclick="document.getElementById('sp-main-img').src=this.dataset.src" data-src="${esc(g)}" class="rounded-xl overflow-hidden border-2 border-slate-200 hover:border-red-600 aspect-[4/3] bg-slate-50">
+          <img src="${esc(g)}" alt="${esc(p.name)} ${i + 1}" class="w-full h-full object-cover" />
+        </button>`).join('');
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(p.name)} — ${esc(s.companyName)}</title>
+  <meta name="description" content="${esc(p.shortDesc)}" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-extrabold text-xl text-slate-900">
+        <img src="${esc(s.logoUrl)}" alt="${esc(s.companyName)}" class="h-9 object-contain" onerror="this.style.display='none'" />
+      </a>
+      <a href="index.html" class="text-sm font-semibold text-red-600 hover:underline">&larr; Back to AimSoft Solutions</a>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${p.category === 'ai' ? 'bg-red-600 text-white' : 'bg-red-50 text-red-700 border border-red-200'}">${p.category === 'ai' ? 'AimSoft AI Product' : 'AimSoft Enterprise Software'}</span>
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-950 mt-3">${esc(p.name)}</h1>
+    <p class="text-base sm:text-lg text-slate-600 mt-3 max-w-3xl">${esc(p.shortDesc)}</p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10">
+      <div class="lg:col-span-6 space-y-3">
+        <div class="rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[4/3]">
+          <img id="sp-main-img" src="${esc(gallery[0])}" alt="${esc(p.name)}" class="w-full h-full object-cover" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">${thumbs}</div>
+      </div>
+      <div class="lg:col-span-6 space-y-6">
+        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200">
+          <h2 class="text-lg font-extrabold text-slate-950 mb-2">Overview</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">${esc(p.fullDesc || p.shortDesc)}</p>
+        </div>
+        ${specsRows ? `<div class="bg-white rounded-3xl p-6 border border-slate-200"><h2 class="text-lg font-extrabold text-slate-950 mb-2">Specifications</h2>${specsRows}</div>` : ''}
+        <div class="flex flex-wrap gap-3">
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md">Enquire for This Product on WhatsApp</a>
+          <a href="mailto:${esc(s.primaryEmail)}?subject=${encodeURIComponent('Product Enquiry: ' + p.name)}" class="border border-slate-300 text-slate-800 font-semibold text-sm px-6 py-3.5 rounded-xl">Email ${esc(s.primaryEmail)}</a>
+        </div>
+      </div>
+    </div>
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-slate-950 mb-5">Key Features &amp; Modules</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${featsList}</ul>
+    </section>
+  </main>
+  <footer class="bg-slate-950 text-slate-400 text-xs py-8 mt-16 text-center">
+    &copy; ${new Date().getFullYear()} ${esc(s.companyName)} &bull; ${esc(s.primaryEmail)} &bull; ${esc(s.primaryPhone)}
+  </footer>
+</body>
+</html>`;
+    }
+
+    function downloadProductHtmlFile(p) {
+      const filename = p.slug || slugifyProduct(p.name, p.id);
+      const doc = buildStandaloneProductHtml(p);
+      const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast(`Generated & downloaded standalone page: ${filename}`, 'success');
+    }
+
     // =========================================================================
     // 4. UTILITIES & TOASTS
     // =========================================================================
@@ -1046,16 +1224,8 @@
 
     function updateChrome() {
       const s = appState.settings;
-      const phoneEl = document.getElementById('topbar-phone');
-      const emailEl = document.getElementById('topbar-email');
-      if (phoneEl) {
-        phoneEl.href = `tel:${s.primaryPhone.replace(/\s+/g, '')}`;
-        phoneEl.querySelector('span').textContent = s.primaryPhone;
-      }
-      if (emailEl) {
-        emailEl.href = `mailto:${s.primaryEmail}`;
-        emailEl.querySelector('span').textContent = s.primaryEmail;
-      }
+      const hCall = document.getElementById('header-call-btn');
+      if (hCall) hCall.href = `tel:${s.primaryPhone.replace(/\s+/g, '')}`;
       const hLogo = document.getElementById('header-logo-img');
       const fLogo = document.getElementById('footer-logo-img');
       if (hLogo && s.logoUrl) hLogo.src = s.logoUrl;
@@ -1145,72 +1315,52 @@
       const homePortfolio = appState.portfolio.filter(p => p.showOnHome).slice(0, 6);
 
       return `
-        <!-- 1. HERO / MAIN BANNER -->
-        <section class="relative overflow-hidden bg-white tech-grid-bg pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-100">
-          <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-100/60 blur-3xl pointer-events-none"></div>
-          <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-brand-50/80 blur-3xl pointer-events-none"></div>
+        <!-- 1. FULL-SCREEN ENTERPRISE VIDEO HERO -->
+        <section id="hero-video-section" class="relative min-h-screen flex flex-col justify-between overflow-hidden bg-slate-950 text-white">
+          <!-- Layer 1: High-Res Poster Backdrop with Slow Ken Burns Motion -->
+          <img id="hero-video-poster" src="${esc((h.videos[heroVideoIdx] || h.videos[0]).posterUrl || h.heroImage)}" alt="AimSoft Solutions Hero" class="absolute inset-0 w-full h-full object-cover hero-ken-burns opacity-75 transition-opacity duration-700" />
+          <!-- Layer 2: Live 60fps Futuristic Crimson & White Ambient Motion Canvas -->
+          <canvas id="hero-ambient-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+          <!-- Layer 3: Full-Screen HTML5 Video Background -->
+          <video id="hero-bg-video" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${(h.videos[heroVideoIdx] || h.videos[0]).videoUrl ? 'opacity-100' : 'opacity-0 pointer-events-none'}" ${(h.videos[heroVideoIdx] || h.videos[0]).videoUrl ? `src="${esc((h.videos[heroVideoIdx] || h.videos[0]).videoUrl)}"` : ''}></video>
+          <!-- Layer 4: Editorial Dark-to-Crimson Gradient Scrim -->
+          <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-brand-950/40 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/40 pointer-events-none"></div>
 
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div class="lg:col-span-6 space-y-6">
-                <div class="gsap-hero inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold tracking-wide uppercase">
-                  <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-                  ${esc(h.badge)}
-                </div>
-
-                <h1 class="gsap-hero font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-950 leading-[1.08] tracking-tight">
-                  ${esc(h.headline).replace(/(AI|Transform)/g, '<span class="text-brand-600">$1</span>')}
-                </h1>
-
-                <p class="gsap-hero text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  ${esc(h.subheadline)}
-                </p>
-
-                <!-- Dynamic Rotating Banner Strip (Original AimSoft Pillars) -->
-                <div class="gsap-hero bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 flex items-center gap-3 max-w-xl">
-                  <span class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
-                    <i data-lucide="zap" class="w-4 h-4"></i>
-                  </span>
-                  <p id="hero-slide-text" class="text-xs sm:text-sm font-semibold text-slate-800 transition-opacity duration-300">
-                    ${esc(h.slides[0] || '')}
-                  </p>
-                </div>
-
-                <div class="gsap-hero flex flex-wrap items-center gap-3.5 pt-2">
-                  <button type="button" data-nav="products" class="btn-red text-white font-semibold px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shadow-md">
-                    <span>${esc(h.primaryCta)}</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                  </button>
-                  <button type="button" data-nav="contact" class="px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:border-brand-600 hover:text-brand-600 transition inline-flex items-center gap-2">
-                    <span>${esc(h.secondaryCta)}</span>
-                    <i data-lucide="message-square" class="w-4 h-4"></i>
-                  </button>
-                </div>
+          <!-- Foreground Editorial Content (spaced cleanly below floating header) -->
+          <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-10 lg:pt-36 lg:pb-12 my-auto">
+            <div class="max-w-3xl space-y-6">
+              <div class="gsap-hero inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-widest uppercase">
+                <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                <span id="hero-active-badge">${esc((h.videos[heroVideoIdx] || h.videos[0]).badge || h.badge)}</span>
               </div>
 
-              <!-- Hero Futuristic Visual + Floating KPI Cards -->
-              <div class="lg:col-span-6 relative gsap-hero">
-                <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-2xl shadow-brand-600/10 bg-white img-zoom">
-                  <img src="${esc(h.heroImage)}" alt="AimSoft Futuristic AI & Software Architecture" class="w-full h-[320px] sm:h-[420px] object-cover" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent pointer-events-none"></div>
-                </div>
-                <!-- Floating Card 1 -->
-                <div class="hidden sm:flex absolute -bottom-5 -left-5 glass-card border border-slate-200 rounded-2xl p-4 shadow-xl items-center gap-3.5 animate-float">
-                  <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md">
-                    <i data-lucide="globe-2" class="w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <p class="text-xs font-bold text-slate-900">USA &amp; India Global Delivery</p>
-                    <p class="text-[11px] text-slate-500">New York &bull; Technopark Trivandrum &bull; 6 Offices</p>
-                  </div>
-                </div>
-                <!-- Floating Card 2 -->
-                <div class="hidden sm:flex absolute -top-4 -right-4 glass-card border border-brand-200 rounded-2xl px-4 py-3 shadow-lg items-center gap-2.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-brand-600 animate-ping"></span>
-                  <span class="text-xs font-bold text-slate-900">AI-First Engineering</span>
-                </div>
+              <h1 id="hero-active-headline" class="gsap-hero font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.06] tracking-tight">
+                ${esc((h.videos[heroVideoIdx] || h.videos[0]).headline || h.headline)}
+              </h1>
+
+              <p id="hero-active-subheadline" class="gsap-hero text-base sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
+                ${esc((h.videos[heroVideoIdx] || h.videos[0]).subheadline || h.subheadline)}
+              </p>
+
+              <div class="gsap-hero flex flex-wrap items-center gap-4 pt-2">
+                <button id="hero-active-cta" type="button" data-nav="${esc((h.videos[heroVideoIdx] || h.videos[0]).ctaTarget || 'products')}" class="btn-red text-white font-bold px-7 py-4 rounded-full text-sm inline-flex items-center gap-2.5 shadow-xl shadow-brand-600/30">
+                  <span>${esc((h.videos[heroVideoIdx] || h.videos[0]).ctaText || h.primaryCta)}</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-nav="contact" class="px-7 py-4 rounded-full text-sm font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 transition inline-flex items-center gap-2">
+                  <span>${esc(h.secondaryCta)}</span>
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                </button>
               </div>
             </div>
+          </div>
+
+          <!-- Minimal Video Indicator Dots (Centered at Bottom) -->
+          <div class="relative z-10 pb-8 flex items-center justify-center gap-3">
+            ${h.videos.map((v, i) => `
+              <button type="button" data-hero-video-idx="${i}" aria-label="Show video ${i + 1}: ${esc(v.headline)}" class="hero-dot-btn rounded-full transition-all duration-300 ${i === heroVideoIdx ? 'w-8 h-3 bg-brand-600 shadow-lg shadow-brand-600/50' : 'w-3 h-3 bg-white/50 hover:bg-white/85'}"></button>
+            `).join('')}
           </div>
         </section>
 
@@ -1271,8 +1421,8 @@
                     <h3 class="font-display text-xl font-bold text-slate-950">${esc(p.name)}</h3>
                     <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">${esc(p.shortDesc)}</p>
                     <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
-                      <button type="button" data-open-product="${esc(p.id)}" class="text-sm font-bold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
-                        <span>View More</span>
+                      <button type="button" data-open-product-page="${esc(p.slug)}" class="text-sm font-bold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
+                        <span>View Product Page</span>
                         <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                       </button>
                       <a href="${waLink('Hello AimSoft Solutions, I would like to enquire about ' + p.name + '.')}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-500 hover:text-brand-600 transition">Quick Enquire</a>
@@ -1311,8 +1461,8 @@
                     <h3 class="font-display text-xl font-bold text-slate-950">${esc(p.name)}</h3>
                     <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">${esc(p.shortDesc)}</p>
                     <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
-                      <button type="button" data-open-product="${esc(p.id)}" class="text-sm font-bold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
-                        <span>More About This Product</span>
+                      <button type="button" data-open-product-page="${esc(p.slug)}" class="text-sm font-bold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
+                        <span>Open Product Page</span>
                         <i data-lucide="chevron-right" class="w-4 h-4"></i>
                       </button>
                     </div>
@@ -1513,7 +1663,7 @@
     function renderAboutPage() {
       const ab = appState.about;
       return `
-        <section class="bg-slate-50 tech-grid-bg py-16 border-b border-slate-200">
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-16 border-b border-slate-200">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">About AimSoft Solutions</span>
             <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-950 mt-2 max-w-3xl">${esc(ab.headline)}</h1>
@@ -1571,7 +1721,7 @@
     function renderProductsPage() {
       const filtered = appState.products.filter(p => productFilter === 'all' ? true : p.category === productFilter);
       return `
-        <section class="bg-slate-50 tech-grid-bg py-16 border-b border-slate-200">
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-16 border-b border-slate-200">
           <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Products &amp; AI Suite</span>
             <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-950 mt-2">Software &amp; AI Products</h1>
@@ -1617,14 +1767,19 @@
                     </div>
                   </div>
                   <div class="pt-6 mt-6 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                    <button type="button" data-open-product="${esc(p.id)}" class="btn-red text-white font-semibold text-sm px-6 py-3 rounded-xl inline-flex items-center gap-2">
+                    <button type="button" data-open-product-page="${esc(p.slug)}" class="btn-red text-white font-semibold text-sm px-6 py-3 rounded-xl inline-flex items-center gap-2">
                       <span>More About This Product</span>
                       <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                     </button>
-                    <a href="${waLink('Hello AimSoft Solutions, I would like to enquire about ' + p.name + '.')}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl text-sm font-semibold border border-slate-200 text-slate-700 hover:border-[#25D366] hover:text-[#128C7E] transition inline-flex items-center gap-2">
+                    <button type="button" data-open-product="${esc(p.id)}" class="px-4 py-3 rounded-xl text-sm font-semibold border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition inline-flex items-center gap-1.5">
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                      <span>Quick View</span>
+                    </button>
+                    <a href="${waLink('Hello AimSoft Solutions, I would like to enquire about ' + p.name + '.')}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl text-sm font-semibold border border-slate-200 text-slate-700 hover:border-[#25D366] hover:text-[#128C7E] transition inline-flex items-center gap-1.5">
                       <i data-lucide="message-circle" class="w-4 h-4"></i>
-                      <span>WhatsApp Enquiry</span>
+                      <span>WhatsApp</span>
                     </a>
+                    <span class="ml-auto text-[11px] font-mono text-slate-400 hidden sm:inline">/${esc(p.slug)}</span>
                   </div>
                 </div>
               </article>
@@ -1634,10 +1789,135 @@
       `;
     }
 
+    // DEDICATED SEPARATE PRODUCT PAGE (#/products/<slug>.html)
+    function renderProductDetailPage(slug) {
+      const p = appState.products.find(x => x.slug === slug || x.id === slug) || appState.products[0];
+      if (!p) return renderProductsPage();
+      const gallery = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+      const waMsg = `Hello AimSoft Solutions, I would like to enquire about your product: ${p.name}. Please share demo and pricing details.`;
+      const related = appState.products.filter(x => x.id !== p.id && x.category === p.category).slice(0, 3);
+
+      return `
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-12 border-b border-slate-200">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                <button type="button" data-nav="home" class="hover:text-brand-600">Home</button>
+                <span>/</span>
+                <button type="button" data-nav="products" class="hover:text-brand-600">Products</button>
+                <span>/</span>
+                <span class="text-brand-600 font-bold">${esc(p.name)}</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 font-mono text-[11px] text-slate-500">/${esc(p.slug)}</span>
+                <button type="button" data-download-product-html="${esc(p.id)}" class="px-3.5 py-1.5 rounded-xl bg-white border border-brand-200 text-brand-700 hover:bg-brand-600 hover:text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+                  <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+                  <span>Download ${esc(p.slug)}</span>
+                </button>
+              </div>
+            </div>
+
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${p.category === 'ai' ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700 border border-brand-200'}">
+              ${p.category === 'ai' ? 'AimSoft AI Product' : 'AimSoft Enterprise Software'}
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-950 mt-3">${esc(p.name)}</h1>
+            <p class="text-slate-600 mt-3 max-w-3xl text-base sm:text-lg leading-relaxed">${esc(p.shortDesc)}</p>
+          </div>
+        </section>
+
+        <section class="py-14 bg-white">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Interactive Multi-Image Gallery -->
+            <div class="lg:col-span-6 space-y-3.5 gsap-reveal">
+              <div class="rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[4/3] shadow-lg">
+                <img id="pd-main-img" src="${esc(gallery[0])}" alt="${esc(p.name)}" class="w-full h-full object-cover" />
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                ${gallery.map((g, i) => `
+                  <button type="button" data-pd-thumb="${esc(g)}" class="pd-thumb rounded-2xl overflow-hidden border-2 ${i === 0 ? 'border-brand-600' : 'border-slate-200'} aspect-[4/3] bg-slate-50 hover:border-brand-500 transition">
+                    <img src="${esc(g)}" alt="${esc(p.name)} screenshot ${i + 1}" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Full Product Description, Specs & Direct Enquiry -->
+            <div class="lg:col-span-6 space-y-6 gsap-reveal">
+              <div class="bg-slate-50 rounded-3xl p-6 sm:p-7 border border-slate-200">
+                <h2 class="font-display text-xl font-extrabold text-slate-950 mb-2.5">Complete Product Overview</h2>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${esc(p.fullDesc || p.shortDesc)}</p>
+                ${p.additionalInfo ? `<p class="text-xs text-slate-500 italic mt-3 pt-3 border-t border-slate-200">${esc(p.additionalInfo)}</p>` : ''}
+              </div>
+
+              ${p.specs ? `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                  <h2 class="font-display text-lg font-extrabold text-slate-950 mb-3">Technical Specifications</h2>
+                  <div class="divide-y divide-slate-100 text-sm">
+                    ${Object.entries(p.specs).map(([k, v]) => `
+                      <div class="py-2.5 flex items-center justify-between gap-4">
+                        <span class="font-semibold text-slate-500">${esc(k)}</span>
+                        <span class="font-bold text-slate-900 text-right">${esc(v)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a href="${waLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-red text-white font-bold text-sm px-6 py-4 rounded-xl inline-flex items-center gap-2 shadow-lg">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Enquire for This Product</span>
+                </a>
+                <button type="button" data-nav="contact" class="px-6 py-4 rounded-xl text-sm font-semibold border border-slate-300 text-slate-800 hover:border-brand-600 hover:text-brand-600 transition inline-flex items-center gap-2">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Request Proposal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Features & Modules -->
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 gsap-reveal">
+            <h2 class="font-display text-2xl font-extrabold text-slate-950 mb-6">Key Features &amp; Modules</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${(p.features || []).map(f => `
+                <div class="bg-slate-50 hover:bg-white rounded-2xl p-4 border border-slate-200 hover:border-brand-300 transition flex items-start gap-3">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+                  <span class="text-sm font-semibold text-slate-800">${esc(f)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Related Products -->
+          ${related.length ? `
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-12 border-t border-slate-200 gsap-reveal">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="font-display text-2xl font-extrabold text-slate-950">Related Products</h2>
+                <button type="button" data-nav="products" class="text-sm font-bold text-brand-600 hover:underline">View All Products &rarr;</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${related.map(rp => `
+                  <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden card-hover flex flex-col">
+                    <img src="${esc(rp.image)}" alt="${esc(rp.name)}" class="w-full h-40 object-cover" loading="lazy" />
+                    <div class="p-5 flex-1 flex flex-col">
+                      <h3 class="font-display font-bold text-slate-950">${esc(rp.name)}</h3>
+                      <p class="text-xs text-slate-600 mt-1.5 flex-1">${esc(rp.shortDesc)}</p>
+                      <button type="button" data-open-product-page="${esc(rp.slug)}" class="mt-4 text-xs font-bold text-brand-600 inline-flex items-center gap-1">Open Page <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
     function renderServicesPage() {
       const filtered = appState.services.filter(s => serviceFilter === 'all' ? true : s.category === serviceFilter);
       return `
-        <section class="bg-slate-50 tech-grid-bg py-16 border-b border-slate-200">
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-16 border-b border-slate-200">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Services &amp; AI Engineering</span>
             <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-950 mt-2">Our Services</h1>
@@ -1684,7 +1964,7 @@
     // PORTFOLIO PAGE — CLEAN GRID WITHOUT CATEGORY FILTER BUTTONS
     function renderPortfolioPage() {
       return `
-        <section class="bg-slate-50 tech-grid-bg py-16 border-b border-slate-200">
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-16 border-b border-slate-200">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Our Work</span>
             <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-950 mt-2">Portfolio &amp; Client Projects</h1>
@@ -1718,7 +1998,7 @@
 
     function renderCareersPage() {
       return `
-        <section class="bg-slate-50 tech-grid-bg py-16 border-b border-slate-200">
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-16 border-b border-slate-200">
           <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
               <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">We Are Hiring</span>
@@ -1793,7 +2073,7 @@
     function renderContactPage() {
       const s = appState.settings;
       return `
-        <section class="bg-slate-50 tech-grid-bg py-16 border-b border-slate-200">
+        <section class="bg-slate-50 tech-grid-bg pt-28 pb-16 border-b border-slate-200">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">Enquiry &amp; Contact Us</span>
             <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-950 mt-2">Get in Touch With AimSoft</h1>
@@ -2065,16 +2345,167 @@
     // =========================================================================
     // 8. ROUTER & PUBLIC PAGE MOUNTING
     // =========================================================================
+    function stopHeroAmbientCanvas() {
+      if (heroCanvasAnimId) {
+        cancelAnimationFrame(heroCanvasAnimId);
+        heroCanvasAnimId = null;
+      }
+    }
+
+    function startHeroAmbientCanvas() {
+      stopHeroAmbientCanvas();
+      const canvas = document.getElementById('hero-ambient-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      function resize() {
+        canvas.width = canvas.offsetWidth || window.innerWidth;
+        canvas.height = canvas.offsetHeight || 680;
+      }
+      resize();
+
+      const nodes = Array.from({ length: 38 }, (_, i) => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: 1.5 + Math.random() * 2.5,
+        red: i % 3 !== 0
+      }));
+      let t = 0;
+
+      function frame() {
+        if (!document.getElementById('hero-ambient-canvas')) { stopHeroAmbientCanvas(); return; }
+        if (canvas.clientWidth && canvas.clientHeight && (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight)) {
+          canvas.width = canvas.clientWidth;
+          canvas.height = canvas.clientHeight;
+        }
+        if (!heroVideoPaused) {
+          t += 0.012;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Flowing crimson & white futuristic light waves (Infosys/Kyndryl kinetic feel)
+          for (let w = 0; w < 3; w++) {
+            ctx.beginPath();
+            for (let x = 0; x <= canvas.width; x += 24) {
+              const y = canvas.height * (0.35 + w * 0.16) +
+                Math.sin(x * 0.004 + t * (1.2 + w * 0.35) + w) * 42 +
+                Math.cos(x * 0.002 - t * 0.7) * 24;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = w === 1 ? 'rgba(239, 68, 68, 0.38)' : 'rgba(255, 255, 255, 0.14)';
+            ctx.lineWidth = w === 1 ? 2.5 : 1.3;
+            ctx.stroke();
+          }
+
+          // Neural particle network
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+            if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = n.red ? 'rgba(239, 68, 68, 0.75)' : 'rgba(255, 255, 255, 0.55)';
+            ctx.fill();
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 135) {
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.strokeStyle = `rgba(220, 38, 38, ${(1 - d / 135) * 0.22})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+        heroCanvasAnimId = requestAnimationFrame(frame);
+      }
+      heroCanvasAnimId = requestAnimationFrame(frame);
+    }
+
+    function selectHeroVideo(idx) {
+      const vids = appState.hero.videos || [];
+      if (!vids.length) return;
+      heroVideoIdx = ((idx % vids.length) + vids.length) % vids.length;
+      if (currentPage !== 'home') return;
+      const v = vids[heroVideoIdx];
+      const videoEl = document.getElementById('hero-bg-video');
+      const posterEl = document.getElementById('hero-video-poster');
+      const badgeEl = document.getElementById('hero-active-badge');
+      const headEl = document.getElementById('hero-active-headline');
+      const subEl = document.getElementById('hero-active-subheadline');
+      const ctaEl = document.getElementById('hero-active-cta');
+
+      if (posterEl && v.posterUrl) posterEl.src = v.posterUrl;
+      if (badgeEl) badgeEl.textContent = v.badge || appState.hero.badge;
+      if (headEl) headEl.textContent = v.headline || appState.hero.headline;
+      if (subEl) subEl.textContent = v.subheadline || appState.hero.subheadline;
+      if (ctaEl) {
+        ctaEl.dataset.nav = v.ctaTarget || 'products';
+        const sp = ctaEl.querySelector('span');
+        if (sp) sp.textContent = v.ctaText || appState.hero.primaryCta;
+      }
+      if (videoEl) {
+        if (v.videoUrl) {
+          videoEl.src = v.videoUrl;
+          videoEl.muted = heroVideoMuted;
+          videoEl.classList.remove('opacity-0', 'pointer-events-none');
+          videoEl.classList.add('opacity-100');
+          if (!heroVideoPaused) videoEl.play().catch(() => {});
+        } else {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.classList.add('opacity-0', 'pointer-events-none');
+          videoEl.classList.remove('opacity-100');
+        }
+      }
+      document.querySelectorAll('.hero-dot-btn').forEach((btn, i) => {
+        const active = i === heroVideoIdx;
+        btn.className = 'hero-dot-btn rounded-full transition-all duration-300 ' + (
+          active
+            ? 'w-8 h-3 bg-brand-600 shadow-lg shadow-brand-600/50'
+            : 'w-3 h-3 bg-white/50 hover:bg-white/85'
+        );
+      });
+    }
+
+    function startHeroVideoPlaylist() {
+      if (heroVideoTimer) clearInterval(heroVideoTimer);
+      const vids = appState.hero.videos || [];
+      if (currentPage !== 'home' || vids.length < 2) return;
+      heroVideoTimer = setInterval(() => {
+        if (!heroVideoPaused && currentPage === 'home') {
+          selectHeroVideo(heroVideoIdx + 1);
+        }
+      }, 9000);
+    }
+
     function navigateTo(page, filterOpt) {
       currentPage = page;
+      stopHeroAmbientCanvas();
+      if (heroVideoTimer) clearInterval(heroVideoTimer);
+
       if (page === 'products' && filterOpt) productFilter = filterOpt;
       if (page === 'services' && filterOpt) serviceFilter = filterOpt;
+      if (page === 'product' && filterOpt) {
+        currentProductSlug = filterOpt;
+        try { window.location.hash = '#/products/' + filterOpt; } catch (e) {}
+      } else {
+        try { window.location.hash = '#/' + page; } catch (e) {}
+      }
 
       const root = document.getElementById('page-root');
       let html = '';
       if (page === 'home') html = renderHomePage();
       else if (page === 'about') html = renderAboutPage();
       else if (page === 'products') html = renderProductsPage();
+      else if (page === 'product') html = renderProductDetailPage(currentProductSlug);
       else if (page === 'services') html = renderServicesPage();
       else if (page === 'portfolio') html = renderPortfolioPage();
       else if (page === 'careers') html = renderCareersPage();
@@ -2085,36 +2516,31 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Update active nav styling
+      const navHighlight = page === 'product' ? 'products' : page;
       document.querySelectorAll('.nav-link').forEach(btn => {
-        const active = btn.dataset.nav === page;
-        btn.classList.toggle('text-brand-600', active);
-        btn.classList.toggle('bg-brand-50', active);
+        const active = btn.dataset.nav === navHighlight;
+        btn.classList.toggle('bg-white/20', active);
+        btn.classList.toggle('text-white', active);
         btn.classList.toggle('font-bold', active);
       });
+      const hBar = document.getElementById('site-header-bar');
+      if (hBar) {
+        hBar.classList.toggle('glass-nav-scrolled', page !== 'home');
+        hBar.classList.toggle('glass-nav', page === 'home');
+      }
       document.getElementById('mobile-menu')?.classList.add('hidden');
 
       bindPageInteractions();
       refreshIcons();
       initPageAnimations();
       startHeroRotator();
+      if (page === 'home') {
+        startHeroAmbientCanvas();
+        startHeroVideoPlaylist();
+      }
     }
 
-    function startHeroRotator() {
-      if (heroTimer) clearInterval(heroTimer);
-      const slideEl = document.getElementById('hero-slide-text');
-      const slides = appState.hero.slides || [];
-      if (!slideEl || slides.length < 2) return;
-      heroTimer = setInterval(() => {
-        heroSlideIdx = (heroSlideIdx + 1) % slides.length;
-        slideEl.style.opacity = '0';
-        setTimeout(() => {
-          if (document.getElementById('hero-slide-text')) {
-            document.getElementById('hero-slide-text').textContent = slides[heroSlideIdx];
-            document.getElementById('hero-slide-text').style.opacity = '1';
-          }
-        }, 250);
-      }, 3600);
-    }
+    function startHeroRotator() { if (heroTimer) clearInterval(heroTimer); }
 
     function bindPageInteractions() {
       const root = document.getElementById('page-root');
@@ -2124,6 +2550,29 @@
       root.querySelectorAll('[data-open-product]').forEach(btn => {
         btn.addEventListener('click', () => openProductModal(btn.dataset.openProduct));
       });
+      root.querySelectorAll('[data-open-product-page]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo('product', btn.dataset.openProductPage));
+      });
+      root.querySelectorAll('[data-download-product-html]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = appState.products.find(x => x.id === btn.dataset.downloadProductHtml);
+          if (prod) downloadProductHtmlFile(prod);
+        });
+      });
+      root.querySelectorAll('.pd-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mainImg = document.getElementById('pd-main-img');
+          if (mainImg) mainImg.src = btn.dataset.pdThumb;
+          root.querySelectorAll('.pd-thumb').forEach(b => b.classList.replace('border-brand-600', 'border-slate-200'));
+          btn.classList.replace('border-slate-200', 'border-brand-600');
+        });
+      });
+
+      // Full-screen Hero Video Controls
+      root.querySelectorAll('[data-hero-video-idx]').forEach(btn => {
+        btn.addEventListener('click', () => selectHeroVideo(Number(btn.dataset.heroVideoIdx)));
+      });
+
       root.querySelectorAll('[data-prod-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           productFilter = btn.dataset.prodFilter;
@@ -2239,7 +2688,8 @@
 
       const tabs = [
         { id: 'overview', label: 'Dashboard & Home Selector', icon: 'layout-dashboard' },
-        { id: 'pages', label: 'Pages, Hero & About', icon: 'file-edit' },
+        { id: 'hero_videos', label: `Hero Videos (${(appState.hero.videos || []).length})`, icon: 'film' },
+        { id: 'pages', label: 'Pages & About Us', icon: 'file-edit' },
         { id: 'products', label: 'Products & AI Products', icon: 'box' },
         { id: 'services', label: 'Services & AI Services', icon: 'layers' },
         { id: 'portfolio', label: 'Portfolio Projects', icon: 'briefcase' },
@@ -2336,6 +2786,79 @@
         `;
       }
 
+      if (adminTab === 'hero_videos') {
+        const vids = appState.hero.videos || [];
+        return `
+          <h1 class="font-display text-2xl font-extrabold text-slate-950 mb-1">Full-Screen Hero Videos (${vids.length})</h1>
+          <p class="text-xs text-slate-500 mb-6">Upload one or multiple MP4/WebM videos at once (or paste Cloudinary/MP4 URLs) to power your Infosys/Kyndryl-style full-screen hero slider.</p>
+
+          <!-- Multi-Video Batch Uploader -->
+          <div class="bg-white rounded-3xl border-2 border-dashed border-brand-200 p-6 mb-6 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-display text-base font-bold text-slate-950">Upload Multiple Hero Videos</h2>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Select multiple MP4 or WebM files at once. Uploads directly to Cloudinary when configured, or streams locally immediately.</p>
+            <label class="btn-red text-white font-bold text-xs px-5 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-sm">
+              <i data-lucide="film" class="w-4 h-4"></i>
+              <span>Select Video Files (Multiple Allowed)</span>
+              <input id="admin-multi-video-upload" type="file" accept="video/mp4,video/webm,video/ogg" multiple class="hidden" />
+            </label>
+          </div>
+
+          <!-- Add Hero Video via URL / Custom Slide -->
+          <form id="admin-add-hero-video-form" class="bg-white rounded-3xl border border-slate-200 p-6 mb-7 space-y-3.5">
+            <h2 class="font-display text-base font-bold text-brand-600">Add Hero Video Slide by URL</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input name="label" placeholder="Tab Label (e.g. 04 / Cloud AI)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              <input name="badge" placeholder="Top Badge Text" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <input name="headline" required placeholder="Hero Headline *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            <textarea name="subheadline" rows="2" placeholder="Hero Subheadline" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input name="videoUrl" type="url" placeholder="Video URL (https://.../hero.mp4 or Cloudinary URL)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              <input name="posterUrl" placeholder="Fallback Poster Image URL (optional)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input name="ctaText" value="Explore Solutions" placeholder="CTA Button Text" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              <select name="ctaTarget" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="products">Link to Products</option>
+                <option value="services">Link to Services</option>
+                <option value="portfolio">Link to Portfolio</option>
+                <option value="contact">Link to Contact Us</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-red text-white font-bold text-xs px-5 py-2.5 rounded-xl">Add Video Slide</button>
+          </form>
+
+          <!-- Manage Existing Hero Video Slides -->
+          <div class="space-y-3">
+            ${vids.map((v, i) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                <img src="${esc(v.posterUrl || IMG.hero)}" alt="${esc(v.headline)}" class="w-24 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-brand-50 text-brand-700">${esc(v.label || ('Slide ' + (i + 1)))}</span>
+                    ${v.videoUrl ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Video Active</span>` : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-500">Ambient Motion + Poster</span>`}
+                  </div>
+                  <h3 class="font-bold text-sm text-slate-900 truncate mt-1">${esc(v.headline)}</h3>
+                  <p class="text-[11px] text-slate-500 truncate">${esc(v.videoUrl || 'No MP4 attached yet — upload a video file to replace')}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <label class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-xs font-semibold cursor-pointer">
+                    Replace Video
+                    <input type="file" accept="video/mp4,video/webm,video/ogg" data-replace-hero-video="${esc(v.id)}" class="hidden" />
+                  </label>
+                  ${i > 0 ? `<button type="button" data-move-hero-video="${i}" data-dir="-1" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">&uarr;</button>` : ''}
+                  ${i < vids.length - 1 ? `<button type="button" data-move-hero-video="${i}" data-dir="1" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">&darr;</button>` : ''}
+                  ${vids.length > 1 ? `<button type="button" data-delete-hero-video="${esc(v.id)}" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white text-xs font-bold transition">Delete</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
       if (adminTab === 'pages') {
         const h = appState.hero;
         const ab = appState.about;
@@ -2390,7 +2913,13 @@
               <input id="new-prod-img-url" name="image" placeholder="Image URL (or upload file ->)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
               <input id="new-prod-img-file" type="file" accept="image/*" class="text-xs border border-slate-200 rounded-xl p-2" />
             </div>
-            <button type="submit" class="btn-red text-white font-bold text-xs px-5 py-2.5 rounded-xl">Add Product</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="auto-download-prod-html" type="checkbox" checked class="accent-brand-600 w-4 h-4" />
+                <span>Auto-generate &amp; download standalone <code>&lt;product-slug&gt;.html</code> page on creation</span>
+              </label>
+              <button type="submit" class="btn-red text-white font-bold text-xs px-5 py-2.5 rounded-xl">Add Product &amp; Create HTML Page</button>
+            </div>
           </form>
 
           <div class="space-y-3">
@@ -2403,8 +2932,11 @@
                     <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${p.category === 'ai' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'}">${p.category}</span>
                   </div>
                   <p class="text-xs text-slate-500 truncate mt-0.5">${esc(p.shortDesc)}</p>
+                  <p class="text-[11px] font-mono text-brand-600 mt-0.5">Page: /${esc(p.slug)}</p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button type="button" data-admin-open-prod-page="${esc(p.slug)}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 text-xs font-semibold transition">Open Page</button>
+                  <button type="button" data-admin-dl-prod-html="${esc(p.id)}" class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white text-xs font-semibold transition">Download .html</button>
                   <label class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-xs font-semibold cursor-pointer">
                     Replace Image
                     <input type="file" accept="image/*" data-replace-img="products" data-id="${esc(p.id)}" class="hidden" />
@@ -2697,6 +3229,112 @@
         });
       });
 
+      // Admin Open Product Page / Download Product HTML
+      area.querySelectorAll('[data-admin-open-prod-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('admin-shell').classList.add('hidden');
+          document.body.style.overflow = '';
+          navigateTo('product', btn.dataset.adminOpenProdPage);
+        });
+      });
+      area.querySelectorAll('[data-admin-dl-prod-html]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = appState.products.find(x => x.id === btn.dataset.adminDlProdHtml);
+          if (prod) downloadProductHtmlFile(prod);
+        });
+      });
+
+      // Multi-Video Batch Upload in Hero Videos Tab
+      document.getElementById('admin-multi-video-upload')?.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        for (const file of files) {
+          await handleVideoUpload(file, (url, fname) => {
+            const idx = (appState.hero.videos || []).length + 1;
+            const cleanTitle = fname.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+            appState.hero.videos.push({
+              id: 'hv-' + Date.now() + '-' + idx,
+              label: `${String(idx).padStart(2, '0')} / ${cleanTitle.slice(0, 18)}`,
+              badge: 'AimSoft Solutions Featured Video',
+              headline: cleanTitle || 'Enterprise Software & AI Innovation',
+              subheadline: appState.hero.subheadline,
+              ctaText: 'Explore Solutions',
+              ctaTarget: 'products',
+              videoUrl: url,
+              posterUrl: IMG.hero
+            });
+          });
+        }
+        saveState();
+        showToast(`Added ${files.length} hero video${files.length > 1 ? 's' : ''}!`, 'success');
+        renderAdminShell();
+      });
+
+      // Add Hero Video by URL Form
+      document.getElementById('admin-add-hero-video-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const idx = (appState.hero.videos || []).length + 1;
+        appState.hero.videos.push({
+          id: 'hv-' + Date.now(),
+          label: (fd.get('label') || '').trim() || `${String(idx).padStart(2, '0')} / Featured`,
+          badge: (fd.get('badge') || '').trim() || 'AimSoft Solutions',
+          headline: fd.get('headline').trim(),
+          subheadline: (fd.get('subheadline') || '').trim() || appState.hero.subheadline,
+          ctaText: (fd.get('ctaText') || '').trim() || 'Explore Solutions',
+          ctaTarget: fd.get('ctaTarget') || 'products',
+          videoUrl: (fd.get('videoUrl') || '').trim(),
+          posterUrl: (fd.get('posterUrl') || '').trim() || IMG.hero
+        });
+        saveState();
+        showToast('New hero video slide added!', 'success');
+        renderAdminShell();
+      });
+
+      // Replace single hero video file
+      area.querySelectorAll('[data-replace-hero-video]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          handleVideoUpload(file, (url) => {
+            const v = (appState.hero.videos || []).find(x => x.id === inp.dataset.replaceHeroVideo);
+            if (v) {
+              v.videoUrl = url;
+              saveState();
+              showToast('Hero video updated!', 'success');
+              renderAdminShell();
+            }
+          });
+        });
+      });
+
+      // Reorder hero videos
+      area.querySelectorAll('[data-move-hero-video]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.moveHeroVideo);
+          const dir = Number(btn.dataset.dir);
+          const vids = appState.hero.videos || [];
+          const target = idx + dir;
+          if (target >= 0 && target < vids.length) {
+            [vids[idx], vids[target]] = [vids[target], vids[idx]];
+            saveState();
+            renderAdminShell();
+          }
+        });
+      });
+
+      // Delete hero video
+      area.querySelectorAll('[data-delete-hero-video]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if ((appState.hero.videos || []).length <= 1) return;
+          appState.hero.videos = appState.hero.videos.filter(x => x.id !== btn.dataset.deleteHeroVideo);
+          if (heroVideoIdx >= appState.hero.videos.length) heroVideoIdx = 0;
+          saveState();
+          showToast('Hero video removed.', 'info');
+          renderAdminShell();
+        });
+      });
+
       // Pages form
       const pagesForm = document.getElementById('admin-pages-form');
       if (pagesForm) {
@@ -2733,10 +3371,12 @@
           const fd = new FormData(addProd);
           const img = fd.get('image') || (fd.get('category') === 'ai' ? IMG.aiNeural : IMG.enterprise);
           const feats = (fd.get('features') || '').split(',').map(x => x.trim()).filter(Boolean);
-          appState.products.unshift({
+          const prodName = fd.get('name').trim();
+          const newProd = {
             id: 'prod-' + Date.now(),
+            slug: slugifyProduct(prodName, 'prod-' + Date.now()),
             category: fd.get('category'),
-            name: fd.get('name').trim(),
+            name: prodName,
             shortDesc: fd.get('shortDesc').trim(),
             fullDesc: fd.get('fullDesc').trim() || fd.get('shortDesc').trim(),
             image: img,
@@ -2744,9 +3384,15 @@
             features: feats.length ? feats : ['Cloud-Ready Architecture', 'Admin Configurable', '24/7 Support'],
             specs: { Deployment: 'Cloud / On-Premise', Support: 'AimSoft Enterprise SLA' },
             showOnHome: true
-          });
+          };
+          appState.products.unshift(newProd);
           saveState();
-          showToast('New product added!', 'success');
+          const autoDl = document.getElementById('auto-download-prod-html')?.checked;
+          if (autoDl) {
+            downloadProductHtmlFile(newProd);
+          } else {
+            showToast(`Added "${newProd.name}" with page /${newProd.slug}!`, 'success');
+          }
           renderAdminShell();
         });
       }
@@ -2899,6 +3545,13 @@
       });
 
       document.getElementById('open-admin-btn').addEventListener('click', openAdminPanel);
+      window.addEventListener('scroll', () => {
+        const hBar = document.getElementById('site-header-bar');
+        if (!hBar) return;
+        const darken = currentPage !== 'home' || window.scrollY > 40;
+        hBar.classList.toggle('glass-nav-scrolled', darken);
+        hBar.classList.toggle('glass-nav', !darken);
+      }, { passive: true });
 
       // Close modals on backdrop click
       ['product-modal', 'career-modal'].forEach(id => {
@@ -2907,7 +3560,14 @@
       });
 
       updateChrome();
-      navigateTo('home');
+      const initHash = (window.location.hash || '').replace(/^#\/?/, '');
+      if (initHash.startsWith('products/') && initHash.endsWith('.html')) {
+        navigateTo('product', initHash.replace('products/', ''));
+      } else if (['about', 'products', 'services', 'portfolio', 'careers', 'contact'].includes(initHash)) {
+        navigateTo(initHash);
+      } else {
+        navigateTo('home');
+      }
 
       // Dismiss preloader smoothly
       setTimeout(() => {
